@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Techno Vision (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Techno Vision (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
