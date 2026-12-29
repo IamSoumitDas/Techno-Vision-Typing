@@ -21,6 +21,7 @@ namespace Techno_Vision
     /// </summary>
     public partial class App : Application
     {
+        public static Window? MainWindow { get; private set; }
         private Window? _window;
 
         /// <summary>
@@ -39,6 +40,7 @@ namespace Techno_Vision
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
             _window = new MainWindow();
+            MainWindow = _window;
             _window.Activate();
         }
     }

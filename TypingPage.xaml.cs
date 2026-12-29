@@ -12,9 +12,17 @@ namespace Techno_Vision
 
         private void GamesGrid_ItemClick(object sender, ItemClickEventArgs e)
         {
-            if (e.ClickedItem is FrameworkElement element && element.Tag?.ToString() == "keyboard-jump")
+            if (e.ClickedItem is FrameworkElement element)
             {
-                Frame?.Navigate(typeof(KeyboardJumpPage));
+                switch (element.Tag?.ToString())
+                {
+                    case "key-hop":
+                        Frame?.Navigate(typeof(KeyHopPage));
+                        break;
+                    case "key-slice":
+                        Frame?.Navigate(typeof(KeySlicePage));
+                        break;
+                }
             }
         }
     }

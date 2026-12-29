@@ -14,10 +14,35 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock
-            Grid.Row="0"
-            Style="{StaticResource TitleTextBlockStyle}"
-            Text="Highest Scores" />
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Style="{StaticResource TitleTextBlockStyle}"
+                Text="Highest Scores" />
+
+            <StackPanel
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="8">
+                <ToggleButton
+                    x:Name="KeyHopTabButton"
+                    Click="KeyHopTabButton_Click"
+                    Content="KeyHop"
+                    IsChecked="True" />
+                <ToggleButton
+                    x:Name="KeySliceTabButton"
+                    Click="KeySliceTabButton_Click"
+                    Content="KeySlice"
+                    IsChecked="False" />
+            </StackPanel>
+        </Grid>
 
         <TextBlock
             x:Name="EmptyText"
@@ -26,7 +51,7 @@
             VerticalAlignment="Center"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
             Style="{StaticResource SubtitleTextBlockStyle}"
-            Text="No scores yet. Play Keyboard Jump to set your first record!"
+            Text="No scores yet. Play KeyHop to set your first record!"
             Visibility="Collapsed" />
 
         <ListView

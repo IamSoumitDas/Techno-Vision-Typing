@@ -18,22 +18,16 @@
         x:Name="NavView"
         IsBackButtonVisible="Collapsed"
         IsSettingsVisible="True"
+        IsPaneOpen="True"
         PaneDisplayMode="Left"
         SelectionChanged="NavView_SelectionChanged">
         <NavigationView.MenuItems>
-            <NavigationViewItem Content="Home" Icon="Home" Tag="home" IsSelected="True" />
-            <NavigationViewItem Content="Typing" Icon="Keyboard" Tag="typing" />
+            <NavigationViewItem Content="Typing" Icon="Keyboard" Tag="typing" IsSelected="True" />
             <NavigationViewItem Content="Highest Scores" Icon="OutlineStar" Tag="scores" />
         </NavigationView.MenuItems>
 
         <Grid>
             <Frame x:Name="ContentFrame" />
-            <TextBlock
-                x:Name="ContentTitle"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Style="{StaticResource TitleLargeTextBlockStyle}"
-                Text="Techno Vision" />
         </Grid>
     </NavigationView>
 </Page>

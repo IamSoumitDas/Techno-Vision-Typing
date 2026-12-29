@@ -18,20 +18,20 @@ namespace Techno_Vision
     {
         private const int MaxScores = 10;
 
-        private static string GetFilePath()
+        private static string GetFilePath(string fileName = "highscores.json")
         {
             string folder = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "TechnoVision");
             Directory.CreateDirectory(folder);
-            return Path.Combine(folder, "highscores.json");
+            return Path.Combine(folder, fileName);
         }
 
-        public static List<ScoreEntry> Load()
+        public static List<ScoreEntry> Load(string fileName = "highscores.json")
         {
             try
             {
-                string path = GetFilePath();
+                string path = GetFilePath(fileName);
                 if (!File.Exists(path))
                 {
                     return new List<ScoreEntry>();
@@ -46,9 +46,9 @@ namespace Techno_Vision
             }
         }
 
-        public static bool Save(ScoreEntry entry)
+        public static bool Save(ScoreEntry entry, string fileName = "highscores.json")
         {
-            var scores = Load();
+            var scores = Load(fileName);
             int previousBest = scores.Count > 0 ? scores.Max(s => s.Score) : 0;
 
             scores.Add(entry);
@@ -61,7 +61,7 @@ namespace Techno_Vision
             try
             {
                 string json = JsonSerializer.Serialize(scores, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(GetFilePath(), json);
+                File.WriteAllText(GetFilePath(fileName), json);
             }
             catch
             {

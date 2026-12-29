@@ -11,24 +11,35 @@ namespace Techno_Vision
     /// </summary>
     public sealed partial class MainPage : Page
     {
+        public static MainPage? Current { get; private set; }
+
         public MainPage()
         {
             InitializeComponent();
+            Current = this;
 
             // TODO: Add your initialization logic here.
         }
+
+        public void SetPaneToggleVisible(bool visible)
+        {
+            NavView.IsPaneToggleButtonVisible = visible;
+            NavView.PaneDisplayMode = visible ? NavigationViewPaneDisplayMode.Left : NavigationViewPaneDisplayMode.LeftMinimal;
+            if (!visible)
+            {
+                NavView.IsPaneOpen = false;
+            }
+        }
         private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
-            if (ContentFrame is null || ContentTitle is null)
+            if (ContentFrame is null)
             {
                 return;
             }
 
             if (args.IsSettingsSelected)
             {
-                ContentFrame.Content = null;
-                ContentTitle.Text = "Settings";
-                ContentTitle.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
+                ContentFrame.Navigate(typeof(SettingsPage));
                 return;
             }
 
@@ -37,17 +48,10 @@ namespace Techno_Vision
                 switch (item.Tag?.ToString())
                 {
                     case "typing":
-                        ContentTitle.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
                         ContentFrame.Navigate(typeof(TypingPage));
                         break;
                     case "scores":
-                        ContentTitle.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
                         ContentFrame.Navigate(typeof(ScoresPage));
-                        break;
-                    default:
-                        ContentFrame.Content = null;
-                        ContentTitle.Text = "Techno Vision";
-                        ContentTitle.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
                         break;
                 }
             }

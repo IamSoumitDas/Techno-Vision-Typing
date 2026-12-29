@@ -39,7 +39,7 @@
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="8"
-                Tag="keyboard-jump">
+                Tag="key-hop">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
                     <SymbolIcon Symbol="Keyboard" RenderTransformOrigin="0.5,0.5">
                         <SymbolIcon.RenderTransform>
@@ -49,7 +49,7 @@
                     <TextBlock
                         HorizontalAlignment="Center"
                         Style="{StaticResource SubtitleTextBlockStyle}"
-                        Text="Keyboard Jump" />
+                        Text="KeyHop" />
                     <TextBlock
                         HorizontalAlignment="Center"
                         Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
@@ -58,85 +58,30 @@
                 </StackPanel>
             </Border>
 
-            <!-- Placeholder games -->
             <Border
                 Width="180"
                 Height="180"
                 Margin="8"
                 Padding="16"
-                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="8"
-                Opacity="0.65">
+                Tag="key-slice">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
-                    <SymbolIcon Symbol="Clock" RenderTransformOrigin="0.5,0.5">
-                        <SymbolIcon.RenderTransform>
-                            <ScaleTransform ScaleX="1.8" ScaleY="1.8" />
-                        </SymbolIcon.RenderTransform>
-                    </SymbolIcon>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="34"
+                        Text="🥷" />
                     <TextBlock
                         HorizontalAlignment="Center"
                         Style="{StaticResource SubtitleTextBlockStyle}"
-                        Text="Speed Race" />
+                        Text="KeySlice" />
                     <TextBlock
                         HorizontalAlignment="Center"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="Coming Soon" />
-                </StackPanel>
-            </Border>
-
-            <Border
-                Width="180"
-                Height="180"
-                Margin="8"
-                Padding="16"
-                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8"
-                Opacity="0.65">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
-                    <SymbolIcon Symbol="Download" RenderTransformOrigin="0.5,0.5">
-                        <SymbolIcon.RenderTransform>
-                            <ScaleTransform ScaleX="1.8" ScaleY="1.8" />
-                        </SymbolIcon.RenderTransform>
-                    </SymbolIcon>
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource SubtitleTextBlockStyle}"
-                        Text="Falling Words" />
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="Coming Soon" />
-                </StackPanel>
-            </Border>
-
-            <Border
-                Width="180"
-                Height="180"
-                Margin="8"
-                Padding="16"
-                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8"
-                Opacity="0.65">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
-                    <SymbolIcon Symbol="Play" RenderTransformOrigin="0.5,0.5">
-                        <SymbolIcon.RenderTransform>
-                            <ScaleTransform ScaleX="1.8" ScaleY="1.8" />
-                        </SymbolIcon.RenderTransform>
-                    </SymbolIcon>
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource SubtitleTextBlockStyle}"
-                        Text="Word Rush" />
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Style="{StaticResource CaptionTextBlockStyle}"
-                        Text="Coming Soon" />
+                        Text="Play" />
                 </StackPanel>
             </Border>
         </GridView>
